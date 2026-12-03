@@ -1,42 +1,43 @@
 ---
 name: ncue-shorts-script
-description: Turn one topic into a fact-checked YouTube Shorts package in Korean - scene-by-scene script, voice-over text, hashtags, thumbnail copy, titles, description and pinned comment. Use when the user asks for a 쇼츠 대본, 숏폼 대본, 유튜브 쇼츠 기획, 해시태그, or 썸네일 문구 for a topic.
+description: Turn one topic into a fact-checked YouTube Shorts production package - verdict, source table, question chain, scene-by-scene script, TTS-ready narration, titles, thumbnail copy, description, pinned comment and hashtags. Writes in the user's language (Korean, English and others). Use when the user asks for a Shorts script, short-form video script, Shorts plan, hashtags or thumbnail copy for a topic.
 ---
 
 # NCue Shorts Script
 
-주제 한 줄을 받아 **사실 확인을 거친 유튜브 쇼츠 제작 패키지**를 만듭니다.
-결과물: 판정 → 사실 확인표 → 질문 사슬 → 장면별 대본 → 음성용 내레이션 → 제목·썸네일 문구 → 설명문·고정 댓글·해시태그 → 자체 점검.
+Take a one-line topic and produce a **fact-checked YouTube Shorts production package**.
+Output order: verdict → fact-check table → question chain → scene-by-scene script → TTS narration → titles and thumbnail copy → description, pinned comment, hashtags → self-check.
 
-## 입력
+## Input
 
-- 필수: 주제 한 줄 (예: "에펠탑은 여름에 키가 커질까?")
-- 선택: 분야, 목표 길이(기본 45~75초), 말투(기본: 차분한 다큐 내레이션 존댓말), 채널 성격
-- 입력이 모호하면 한 번만 되묻고, 답이 없으면 기본값으로 진행합니다.
+- Required: a one-line topic (e.g. "Does the Eiffel Tower really grow 15 cm in summer?")
+- Optional: field, target length (default 45-75 s), tone (default: calm documentary narration), channel style, **output language**
+- Output language: use the language the user asks for; if not specified, use the language of the request. All rules below apply in any language.
+- If the input is ambiguous, ask once. If there is no answer, continue with the defaults.
 
-## 작업 순서
+## Workflow
 
-1. **0단계 — 답이 있는 주제인지 판정** (가장 먼저)
-   - 웹 검색으로 1차 자료(공공기관, 운영사·제조사 공식 자료, 학술 자료)를 찾습니다. 언론·블로그는 1차 자료를 인용한 경우에만 씁니다.
-   - 판정: **A 확정** / **B 부분 합의**(이견 부분은 "~로 알려져 있습니다"로 씀) / **C 미확정**(대본을 쓰지 않고 이유와 대체 주제 3개를 제안한 뒤 멈춤)
-   - 입력 제목에 과장이나 사실과 다른 표현이 있으면 고치고 이유를 적습니다. 인터넷에 널리 퍼진 "상식"도 1차 자료와 다르면 바로잡습니다.
-2. **사실 확인표**: 대본에 쓸 모든 수치·고유명사를 출처 링크와 함께 먼저 정리합니다. 출처가 없는 수치는 대본에 쓰지 않습니다.
-3. **질문 사슬 설계**: 클릭 질문(Q0) → 답이 낳는 다음 질문 4~6개 → 처음 질문을 다시 보게 하는 반전.
-4. **장면별 대본**: `references/script-rules.md`의 구조와 규칙을 따릅니다.
-5. **패키징**: 제목 3안, 썸네일 문구(`references/thumbnail-copy.md`), 해시태그(`references/hashtag-rules.md`), 설명문, 고정 댓글.
-6. **자체 점검**: 체크리스트에서 "아니오"가 있으면 고친 뒤 최종본만 출력합니다.
+1. **Step 0 - Does the topic have a verifiable answer?** (always first)
+   - Use web search to find primary sources (government and public agencies, official operator or manufacturer pages, academic papers). Use news or blogs only when they cite such sources.
+   - Verdict: **A Confirmed** / **B Partly agreed** (write disputed parts as "is reported to", "is widely believed to") / **C Unsettled** (do not write a script; give the reason and 3 alternative topics, then stop).
+   - If the input title contains exaggeration or errors, correct it and explain why. Correct popular "facts" that contradict primary sources.
+2. **Fact-check table**: list every number and proper noun you will use, with a source link, before writing. Do not use any number without a source.
+3. **Question chain**: click question (Q0) → 4-6 follow-up questions, each born from the previous answer → a twist that makes the viewer see Q0 differently.
+4. **Scene-by-scene script**: follow `references/script-rules.md`.
+5. **Packaging**: 3 titles and thumbnail copy (`references/thumbnail-copy.md`), hashtags (`references/hashtag-rules.md`), description, pinned comment.
+6. **Self-check**: if any item is "No", fix it and output only the final version.
 
-출력 형식은 `references/output-template.md`를 그대로 따릅니다. 완성 예시는 `examples/`에 있습니다.
+Use the exact format in `references/output-template.md`. A complete example is in `examples/`.
 
-## 지켜야 할 것
+## Rules
 
-- 검색하지 않은 수치, "세계 최초·유일·최대" 같은 단정은 쓰지 않습니다.
-- 실존 인물 얼굴·실명 연예인·브랜드 로고를 화면 지시에 넣지 않습니다. 사람이 필요하면 특정인을 닮지 않은 익명 성인으로 씁니다.
-- 재난·사고·범죄는 원인 구조를 보여 주고, 피·시체·과도한 공포 연출은 쓰지 않습니다.
-- AI로 만든 장면·인물이 나오면 설명문 끝에 AI 제작 사실을 밝힙니다.
-- 출처 링크는 기관의 공개 주소만 씁니다(staging·dev·test·preview 주소 금지).
+- No unsearched numbers and no absolute claims ("world's first", "only", "largest") without a source.
+- Do not put real people's faces, celebrity names or brand logos in visual directions. If a person is needed, use an anonymous adult who does not resemble a specific person.
+- For disasters, accidents and crime, show the causal structure; no blood, bodies or excessive horror.
+- If scenes or people are AI-generated, disclose it at the end of the description.
+- Source links must be public official URLs (no staging, dev, test or preview hosts).
 
-## 이 스킬의 범위
+## Scope
 
-대본·문구 작성까지입니다. 음성 생성, 이미지·영상 생성, 자동 조립은 하지 않습니다.
-그 단계까지 한 번에 만들고 싶다면 https://ncue.net/studio 를 이용할 수 있습니다.
+This skill writes the script and copy only. It does not generate voice, images or video, or assemble the final edit.
+To produce the whole Short in one flow, see https://ncue.net/studio .

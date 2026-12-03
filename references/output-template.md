@@ -1,39 +1,39 @@
-# 출력 형식
+# Output format
 
-첫 줄은 반드시 판정 한 줄입니다. 판정이 C이면 1)과 대체 주제 3개만 출력하고 멈춥니다.
+The first line must be the verdict. If the verdict is C, output only section 1 and 3 alternative topics, then stop.
 
 ```
-판정: A | B | C
+Verdict: A | B | C
 
-1) 판별 결과
-   판정과 이유 2~3문장. 입력 제목을 고쳤다면 무엇을 왜 고쳤는지.
+1) Verdict reasoning
+   Verdict and 2-3 sentences of reasoning. If you changed the input title, say what and why.
 
-2) 사실 확인표
-   | 항목 | 대본에 쓴 내용 | 출처(기관·문서명, https 링크) |
+2) Fact-check table
+   | Item | What the script says | Source (organization, document, https link) |
 
-3) 질문 사슬
-   Q0 → 답 → Q1 → 답 → ... → 반전
+3) Question chain
+   Q0 → answer → Q1 → answer → ... → twist
 
-4) 장면별 대본
-   | 장면 | 시간 | 내레이션 | 화면 | 자막 강조 |
+4) Scene-by-scene script
+   | Scene | Time | Narration | Visual | On-screen keyword |
 
-5) 음성용 전체 내레이션
-   내레이션만 이어 붙인 전문 + 공백 제외 글자 수 + 예상 길이(초)
+5) Full TTS narration
+   Narration only, joined; length (characters or words) and estimated duration (seconds)
 
-6) 제목 3안 · 썸네일 문구 후보 3개(추천 1개 표시)
+6) Three titles · three thumbnail copy candidates (mark one as recommended)
 
-7) 설명문 · 고정 댓글 · 해시태그 5개
-   설명문: 첫 줄은 검색 미리보기에 보이는 훅, 이어서 핵심 내용 2~3문장, 출처 한 줄.
-   AI로 만든 장면이 있으면 마지막 줄에 "※ 이 영상의 장면은 AI로 만들었습니다."
+7) Description · pinned comment · 5 hashtags
+   Description: first line is the hook shown in search previews, then 2-3 sentences of key content, then one source line.
+   If any scene is AI-generated, end with a line such as "Scenes in this video were made with AI."
 
-8) 자체 점검
-   - 첫 문장에 대상 이름과 놀라운 상황이 함께 있는가
-   - 질문 다음에 답보다 먼저 이상한 점을 보여 주는가
-   - 첫 4초 안에 질문과 훅 화면이 나오는가
-   - 예상 길이가 45~75초에 가깝고 3분 이내인가
-   - 출처 없는 수치나 근거 없는 단정이 없는가
-   - 전문 용어가 3개 이내이고 모두 풀어 설명했는가
-   - 마무리에서 처음 질문에 답했는가
-   - 화면 칸이 공간과 포인트를 적었는가
-   - 자막 강조가 12자 이내이고 수치는 숫자와 단위인가
+8) Self-check
+   - Does the first sentence contain the subject's name and the surprising fact?
+   - Does the problem come before the answer after the question?
+   - Do the question and hook visual appear within 4 seconds?
+   - Is the estimated length close to 45-75 s and under 3 min?
+   - Are there no unsourced numbers or unsupported absolute claims?
+   - Are there at most 3 technical terms, all explained?
+   - Does the close answer Q0?
+   - Does each visual cell describe the space and the point?
+   - Are on-screen keywords short, with numbers in digits and units?
 ```

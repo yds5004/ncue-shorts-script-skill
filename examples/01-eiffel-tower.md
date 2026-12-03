@@ -1,81 +1,80 @@
-# 예시 — "에펠탑은 여름에 15cm 커진다던데 사실일까?"
+# Example — "Does the Eiffel Tower really grow 15 cm in summer?"
 
-> 입력: `주제: 에펠탑은 여름에 15cm 커진다던데 사실일까?`
-> 이 예시는 스킬의 출력 형식을 보여 주기 위한 것입니다. 사실 확인은 2026-12-03에 에펠탑 운영사 공식 페이지로 했습니다.
+> Input: `Topic: Does the Eiffel Tower really grow 15 cm in summer? / Language: English`
+> This example shows the skill's output format. Facts were checked on 2026-12-03 against the tower operator's official page.
 
-판정: B
+Verdict: B
 
-## 1) 판별 결과
+## 1) Verdict reasoning
 
-열팽창 때문에 에펠탑의 크기가 계절에 따라 변한다는 핵심 원리는 운영사 공식 자료로 확인됩니다. 다만 변화량은 공식 페이지 안에서도 "몇 센티미터"와 "몇 밀리미터"로 표현이 갈려 B(부분 합의)로 판정합니다.
-**입력 제목 수정**: 인터넷에 널리 퍼진 "여름에 15cm 커진다"는 공식 자료와 다릅니다. 공식 자료의 15cm는 키가 아니라 **맑은 날 꼭대기가 움직이며 그리는 곡선의 지름**입니다. 제목을 "에펠탑 꼭대기는 왜 하루에 15cm 원을 그릴까?"로 바꿉니다.
+The core principle — the tower changes size with temperature because of thermal expansion — is confirmed by the operator's official page. The amount of change, however, is described as both "a few centimeters" and "a few millimeters" on the same page, so the verdict is B (partly agreed).
+**Title corrected**: the widely shared claim "it grows 15 cm in summer" does not match the official source. The official 15 cm is not height; it is **the diameter of the curve the top traces on a sunny day**. The title becomes "Why does the top of the Eiffel Tower trace a 15 cm circle every day?"
 
-## 2) 사실 확인표
+## 2) Fact-check table
 
-| 항목 | 대본에 쓴 내용 | 출처 |
+| Item | What the script says | Source |
 |---|---|---|
-| 꼭대기의 움직임 | 맑은 날 꼭대기가 지름 약 15cm의 곡선을 그림 | 에펠탑 공식 — Why does the Eiffel Tower change size? https://www.toureiffel.paris/en/news/history-and-culture/why-does-eiffel-tower-change-size |
-| 원인 | 연철(퍼들 철)이 온도에 따라 늘고 줄어드는 열팽창, 해 반대쪽으로 살짝 기울어짐 | 같은 페이지 |
-| 키 변화량 | "몇 밀리미터에서 몇 센티미터" (공식 페이지 안에서 표현이 다름 → 단정하지 않음) | 같은 페이지 |
-| 높이 | 안테나 포함 330m | 같은 페이지 |
+| Movement of the top | On a sunny day the top traces a curve about 15 cm in diameter | Tour Eiffel official — Why does the Eiffel Tower change size? https://www.toureiffel.paris/en/news/history-and-culture/why-does-eiffel-tower-change-size |
+| Cause | Puddled iron expands with heat (thermal expansion); the tower tilts slightly away from the sun | Same page |
+| Height change | "A few millimeters to a few centimeters" (the page uses both → not stated as a single number) | Same page |
+| Height | 330 m including antennas | Same page |
 
-## 3) 질문 사슬
+## 3) Question chain
 
-- Q0: 에펠탑 꼭대기는 왜 하루 동안 원을 그릴까? → 해를 받는 쪽 철이 늘어나기 때문
-- Q1: 철이 늘어나면 왜 기울지? → 해를 받는 면만 더 늘어나 반대쪽으로 휘기 때문
-- Q2: 그럼 여름엔 키도 커질까? → 커지지만, 알려진 것보다 훨씬 작다
-- Q3: 그렇게 움직여도 괜찮을까? → 처음부터 철이 늘고 줄어드는 구조로 지어졌다
-- 반전: 에펠탑은 "가만히 서 있는 탑"이 아니라 날마다 해를 피해 움직이는 탑이다
+- Q0: Why does the top of the Eiffel Tower trace a circle every day? → The sunlit side of the iron expands
+- Q1: Why would expanding iron make it lean? → Only the sunlit side grows, so the tower bends away from the sun
+- Q2: So does it get taller in summer? → Yes, but far less than people think
+- Q3: Is all that movement safe? → It was built to expand and contract
+- Twist: the Eiffel Tower is not standing still; it moves away from the sun every day
 
-## 4) 장면별 대본
+## 4) Scene-by-scene script
 
-| 장면 | 시간 | 내레이션 | 화면 | 자막 강조 |
+| Scene | Time | Narration | Visual | On-screen keyword |
 |---|---|---|---|---|
-| 1 | 0~4초 | 에펠탑 꼭대기는 맑은 날, 하루 동안 작은 원을 그립니다. 왜일까요? | 아래에서 올려다본 에펠탑이 세로 화면을 꽉 채움. 맑은 정오, 꼭대기 위에 지름 15cm 원 궤적이 빛나는 선으로 그려짐. 회색 철골과 파란 하늘 팔레트 고정 | 하루에 15cm 원 |
-| 2 | 4~10초 | 이 거대한 철탑이 바람 없는 날에도 움직인다는 겁니다. | 같은 시점, 바람 없는 하늘(구름 정지). 꼭대기만 아주 천천히 이동하는 저속 촬영 느낌 | 바람이 없어도 |
-| 3 | 10~18초 | 범인은 햇빛입니다. 해를 받는 쪽 철만 조금 늘어납니다. | 탑 단면 절개도. 해가 비치는 면의 철골이 주황색으로 살짝 늘어나고, 그늘 면은 그대로 | 해 받는 쪽만 팽창 |
-| 4 | 18~26초 | 한쪽만 늘어나니, 탑은 해 반대쪽으로 살짝 기웁니다. | 같은 절개도에서 탑 전체가 해 반대 방향으로 과장되게 기울어지는 표시(점선 원래 위치와 비교) | 해 반대쪽으로 |
-| 5 | 26~34초 | 해가 동쪽에서 서쪽으로 돌면, 기우는 방향도 함께 돕니다. | 위에서 내려다본 시점. 해의 위치가 이동하며 꼭대기 궤적이 곡선을 그림 | 해 따라 도는 꼭대기 |
-| 6 | 34~44초 | 그럼 여름엔 키도 커질까요? 커지긴 하지만, 아주 조금입니다. | 여름과 겨울의 탑을 나란히 비교. 키 차이는 아주 작은 표시로만 | 키는 아주 조금 |
-| 7 | 44~54초 | 운영사는 그 변화를 몇 밀리미터에서 몇 센티미터라고 설명합니다. | 같은 비교 화면에 자로 잰 듯한 작은 눈금 클로즈업 | 몇 mm~몇 cm |
-| 8 | 54~62초 | 높이 삼백삼십 미터 철탑은 오늘도 해를 피해 조용히 움직입니다. 여러분 동네의 철교도 움직일까요? | 해 질 녘으로 넘어가며 꼭대기 궤적 선이 완성되는 마지막 컷 | 높이 330m |
+| 1 | 0-4 s | On a sunny day, the top of the Eiffel Tower traces a small circle. Why? | Low-angle view of the tower filling the vertical frame. Clear noon sky; a glowing 15 cm circle path drawn above the top. Grey iron and blue sky palette, fixed for the whole video | A 15 cm circle |
+| 2 | 4-10 s | This giant iron tower moves even on a day without wind. | Same angle, windless sky (static clouds). Only the top drifts slowly, time-lapse feel | No wind needed |
+| 3 | 10-18 s | The culprit is sunlight. Only the sunlit side of the iron expands. | Cutaway of the tower. Sunlit beams glow orange and stretch slightly; shaded beams stay the same | Sunlit side expands |
+| 4 | 18-26 s | With one side longer, the tower leans slightly away from the sun. | Same cutaway; the whole tower tilts (exaggerated) away from the sun, dotted outline shows the original position | Leans from the sun |
+| 5 | 26-34 s | As the sun moves from east to west, the lean turns with it. | Top-down view. The sun moves; the top's path draws a curve | Top follows the sun |
+| 6 | 34-44 s | So does it get taller in summer? It does, but only a little. | Summer and winter towers side by side; the height difference shown as a tiny marker | Only a little |
+| 7 | 44-54 s | The operator describes the change as a few millimeters to a few centimeters. | Same comparison, close-up on a small ruler-like scale | mm to cm |
+| 8 | 54-62 s | This 330-meter tower quietly moves away from the sun every day. Do the bridges in your city move too? | Shift toward sunset; the top's path completes in the final shot | 330 m tall |
 
-## 5) 음성용 전체 내레이션
+## 5) Full TTS narration
 
-에펠탑 꼭대기는 맑은 날, 하루 동안 작은 원을 그립니다. 왜일까요? 이 거대한 철탑이 바람 없는 날에도 움직인다는 겁니다. 범인은 햇빛입니다. 해를 받는 쪽 철만 조금 늘어납니다. 한쪽만 늘어나니, 탑은 해 반대쪽으로 살짝 기웁니다. 해가 동쪽에서 서쪽으로 돌면, 기우는 방향도 함께 돕니다. 그럼 여름엔 키도 커질까요? 커지긴 하지만, 아주 조금입니다. 운영사는 그 변화를 몇 밀리미터에서 몇 센티미터라고 설명합니다. 높이 삼백삼십 미터 철탑은 오늘도 해를 피해 조용히 움직입니다. 여러분 동네의 철교도 움직일까요?
+On a sunny day, the top of the Eiffel Tower traces a small circle. Why? This giant iron tower moves even on a day without wind. The culprit is sunlight. Only the sunlit side of the iron expands. With one side longer, the tower leans slightly away from the sun. As the sun moves from east to west, the lean turns with it. So does it get taller in summer? It does, but only a little. The operator describes the change as a few millimeters to a few centimeters. This three hundred thirty meter tower quietly moves away from the sun every day. Do the bridges in your city move too?
 
-- 공백 제외 221자 · 내레이션 약 40~45초 + 장면 전환 여백 포함 약 60초
+- About 110 words · narration about 40-45 s, about 60 s with scene transitions
 
+## 6) Titles · thumbnail copy
 
-## 6) 제목 3안 · 썸네일 문구
+- Title 1: Why does the top of the Eiffel Tower trace a 15 cm circle every day?
+- Title 2: Does the Eiffel Tower grow 15 cm in summer? The official answer is different
+- Title 3: The Eiffel Tower moves away from the sun every day
+- Thumbnail copy: **"A 15 cm circle a day" (recommended)** / "The tower moves?" / "It barely grows"
 
-- 제목 ① 에펠탑 꼭대기는 왜 하루에 15cm 원을 그릴까?
-- 제목 ② 에펠탑이 여름에 15cm 커진다? 공식 답은 달랐다
-- 제목 ③ 에펠탑은 매일 해를 피해 움직인다
-- 썸네일 문구: **"하루에 15cm 원" (추천)** / "철탑이 움직인다?" / "키는 거의 안 커진다"
+## 7) Description · pinned comment · hashtags
 
-## 7) 설명문 · 고정 댓글 · 해시태그
+**Description**
+On a sunny day, the top of the Eiffel Tower traces a curve about 15 cm wide.
+Only the sunlit side of the iron expands, so the tower leans slightly away from the sun. The popular claim that it "grows 15 cm in summer" does not match the official explanation; the height change is a few millimeters to a few centimeters.
+Source: Eiffel Tower official website (toureiffel.paris)
+Scenes in this video were made with AI.
 
-**설명문**
-에펠탑 꼭대기는 맑은 날 하루 동안 지름 약 15cm의 곡선을 그립니다.
-해를 받는 쪽 철만 늘어나 탑이 해 반대쪽으로 살짝 기울기 때문입니다. 흔히 알려진 "여름에 15cm 커진다"는 말은 공식 설명과 다릅니다. 키 변화는 몇 밀리미터에서 몇 센티미터 수준입니다.
-출처: 에펠탑 공식 홈페이지(toureiffel.paris)
-※ 이 영상의 장면은 AI로 만들었습니다.
+**Pinned comment**
+Do you know any other building that moves? Tell us in the comments and we may cover it next.
 
-**고정 댓글**
-여러분이 아는 "움직이는 건축물"이 있나요? 댓글로 알려 주시면 다음 편 주제로 다뤄 보겠습니다.
+**Hashtags**
+#EiffelTower #Paris #ScienceFacts #ThermalExpansion #Shorts
 
-**해시태그**
-#에펠탑 #파리 #과학상식 #열팽창 #쇼츠
+## 8) Self-check
 
-## 8) 자체 점검
-
-- 첫 문장에 대상 이름과 놀라운 상황: 예
-- 답보다 먼저 이상한 점: 예 (장면 2)
-- 첫 4초 안에 질문과 훅 화면: 예
-- 예상 길이 45~75초: 예 (여백 포함 약 60초)
-- 출처 없는 수치: 예 (점검 중 출처가 없는 "무게 수천 톤"을 발견해 "이 거대한 철탑"으로 고침)
-- 전문 용어 3개 이내: 예 (열팽창 1개, 화면 자막으로만 사용)
-- 처음 질문에 답: 예
-- 화면 칸에 공간과 포인트: 예
-- 자막 12자 이내, 숫자와 단위: 예
+- Subject name and surprising fact in the first sentence: Yes
+- Problem shown before the answer: Yes (scene 2)
+- Question and hook visual within 4 s: Yes
+- Length 45-75 s: Yes (about 60 s with transitions)
+- No unsourced numbers: Yes (an unsourced "thousands of tonnes" was found during the check and replaced with "this giant iron tower")
+- At most 3 technical terms: Yes (thermal expansion, used only as on-screen text)
+- Close answers Q0: Yes
+- Visual cells describe space and point: Yes
+- Short on-screen keywords with digits and units: Yes
